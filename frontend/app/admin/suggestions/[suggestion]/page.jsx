@@ -1,10 +1,11 @@
 "use client";
 import styles from "./suggestion.module.scss";
-import { useLayoutEffect, useState } from "react";
+import { use, useLayoutEffect, useState } from "react";
 import BackBtn from "../../../../components/BackBtn/BackBtn";
 import { useRouter } from "next/navigation";
 
-export default function Suggestion({ params }) {
+export default function Suggestion({ params: paramsPromise }) {
+  const params = use(paramsPromise);
   const router = useRouter();
 
   const [readyToRender, setReadyToRender] = useState(false);

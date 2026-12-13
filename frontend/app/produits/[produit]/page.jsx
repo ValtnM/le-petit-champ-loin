@@ -4,6 +4,7 @@ import Image from "next/image";
 
 
 export async function generateMetadata({ params }) {
+  const { produit } = await params;
   const productRes = await fetch(
     `http://${process.env.NEXT_PUBLIC_IP_SERVER}:8080/api/product/details`,
     {
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ id: params.produit }),
+      body: JSON.stringify({ id: produit }),
     }
   );
   const product = await productRes.json();
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function page({ params }) {
+  const { produit } = await params;
   const productRes = await fetch(
     `http://${process.env.NEXT_PUBLIC_IP_SERVER}:8080/api/product/details`,
     {
@@ -32,7 +34,7 @@ export default async function page({ params }) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ id: params.produit }),
+      body: JSON.stringify({ id: produit }),
     }
   );
   const product = await productRes.json();

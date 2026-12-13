@@ -1,13 +1,14 @@
 "use client";
 import styles from "./evenement.module.scss";
-import { useLayoutEffect, useState } from "react";
+import { use, useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import BackBtn from "../../../../components/BackBtn/BackBtn";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
 
-export default function Evenement({ params }) {
+export default function Evenement({ params: paramsPromise }) {
+  const params = use(paramsPromise);
   const router = useRouter();
 
   const [readyToRender, setReadyToRender] = useState(false);

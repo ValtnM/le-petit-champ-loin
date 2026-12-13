@@ -1,13 +1,14 @@
 "use client";
 import styles from "./produit.module.scss";
-import { useLayoutEffect, useState } from "react";
+import { use, useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import BackBtn from "../../../../components/BackBtn/BackBtn";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
 
-export default function Produit({ params }) {
+export default function Produit({ params: paramsPromise }) {
+  const params = use(paramsPromise);
   const router = useRouter();
 
   const [readyToRender, setReadyToRender] = useState(false);
